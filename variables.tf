@@ -7,17 +7,22 @@ Required:
 Optional:
     - account_endpoint
     - account_key
-    - account_key_key_vault_id (alternative to account_key - read from Key Vault instead)
-    - account_key_key_vault_secret_name (alternative to account_key - read from Key Vault instead)
+    - account_key_key_vault_id (with account_key_key_vault_secret_name, reads account_key from Key Vault instead)
+    - account_key_key_vault_secret_name (with account_key_key_vault_id, reads account_key from Key Vault instead)
     - additional_properties
     - annotations
     - connection_string
-    - connection_string_key_vault_id (alternative to connection_string - read from Key Vault instead)
-    - connection_string_key_vault_secret_name (alternative to connection_string - read from Key Vault instead)
+    - connection_string_key_vault_id (with connection_string_key_vault_secret_name, reads connection_string from Key Vault instead)
+    - connection_string_key_vault_secret_name (with connection_string_key_vault_id, reads connection_string from Key Vault instead)
     - database
     - description
     - integration_runtime_name
     - parameters
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +41,12 @@ EOT
     description                             = optional(string)
     integration_runtime_name                = optional(string)
     parameters                              = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
